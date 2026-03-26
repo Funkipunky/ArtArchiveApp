@@ -1,7 +1,7 @@
-package com.mexiti.catphotoapp.network
+package com.mexiti.artarchive.network
 
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
-import com.mexiti.catphotoapp.model.ArtResponse
+import com.mexiti.artarchive.model.ArtResponse
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import retrofit2.Retrofit
@@ -28,6 +28,6 @@ interface ArtApiService {
 
 object ArtApi {
     val retrofitService: ArtApiService by lazy {
-        retrofit.create(ArtApiService.class.java)
+        retrofit.create(ArtApiService::class.java)
     }
 }

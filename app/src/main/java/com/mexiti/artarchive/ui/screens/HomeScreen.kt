@@ -1,4 +1,4 @@
-package com.mexiti.catphotoapp.ui.screens
+package com.mexiti.artarchive.ui.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -30,10 +30,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
-import com.mexiti.catphotoapp.R
-import com.mexiti.catphotoapp.model.Artwork
-import com.mexiti.catphotoapp.viewmodel.ArtUiState
-
+import com.mexiti.artarchive.R
+import com.mexiti.artarchive.model.Artwork
+import com.mexiti.artarchive.viewmodel.ArtUiState
 
 @Composable
 fun HomeScreen(

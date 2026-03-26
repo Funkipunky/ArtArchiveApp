@@ -1,4 +1,4 @@
-package com.mexiti.catphotoapp.model
+package com.mexiti.artarchive.model
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

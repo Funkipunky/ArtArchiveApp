@@ -1,4 +1,4 @@
-package com.mexiti.catphotoapp.ui.theme
+package com.mexiti.artarchive.ui.theme
 
 import android.app.Activity
 import android.os.Build

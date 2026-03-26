@@ -1,4 +1,4 @@
-package com.mexiti.catphotoapp.ui
+package com.mexiti.artarchive.ui
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -14,8 +14,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.mexiti.catphotoapp.ui.screens.HomeScreen
-import com.mexiti.catphotoapp.viewmodel.ArtViewModel
+import com.mexiti.artarchive.ui.screens.HomeScreen
+import com.mexiti.artarchive.viewmodel.ArtViewModel
 
 
 @OptIn(ExperimentalMaterial3Api::class)

@@ -1,15 +1,15 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
-    id("org.jetbrains.kotlin.plugin.serialization") version "1.9.22"
+    id("org.jetbrains.kotlin.plugin.serialization") version "1.9.0"
 }
 
 android {
-    namespace = "com.mexiti.catphotoapp"
+    namespace = "com.mexiti.artarchive"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.mexiti.catphotoapp"
+        applicationId = "com.mexiti.artarchive"
         minSdk = 26
         targetSdk = 34
         versionCode = 1
@@ -68,8 +68,6 @@ dependencies {
 
     //Show images
     implementation("io.coil-kt:coil-compose:2.4.0")
-
-
 
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")
