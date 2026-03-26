@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
@@ -45,7 +46,7 @@ fun HomeScreen(
         is ArtUiState.Success -> ArtGridScreen(
             artworks = artUiState.artworks,
             iiifUrl = artUiState.iiifUrl,
-            modifier = modifier.padding(horizontal = 8.dp),
+            modifier = modifier.padding(horizontal = 16.dp),
             contentPadding = contentPadding
         )
         is ArtUiState.Error -> ErrorScreen(modifier = modifier.fillMaxSize())
@@ -60,11 +61,11 @@ fun ArtGridScreen(
     contentPadding: PaddingValues = PaddingValues(0.dp)
 ) {
     LazyVerticalGrid(
-        columns = GridCells.Adaptive(150.dp),
+        columns = GridCells.Adaptive(160.dp),
         modifier = modifier,
         contentPadding = contentPadding,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         items(items = artworks, key = { artwork -> artwork.id }) { artwork ->
             ArtCard(
@@ -86,7 +87,8 @@ fun ArtCard(artwork: Artwork, iiifUrl: String, modifier: Modifier = Modifier) {
 
     Card(
         modifier = modifier,
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+        shape = MaterialTheme.shapes.medium,
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column {
             AsyncImage(
@@ -98,21 +100,25 @@ fun ArtCard(artwork: Artwork, iiifUrl: String, modifier: Modifier = Modifier) {
                 placeholder = painterResource(id = R.drawable.carga),
                 contentDescription = artwork.title,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxWidth().height(150.dp)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(180.dp)
             )
-            Column(modifier = Modifier.padding(8.dp)) {
+            Column(modifier = Modifier.padding(12.dp)) {
                 Text(
                     text = artwork.title,
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = artwork.artistDisplay,
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.secondary,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(top = 4.dp)
                 )
             }
         }
@@ -122,10 +128,11 @@ fun ArtCard(artwork: Artwork, iiifUrl: String, modifier: Modifier = Modifier) {
 @Composable
 fun LoadingScreen(modifier: Modifier = Modifier) {
     Box(
-        modifier = modifier,
+        modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
         Image(
+            modifier = Modifier.size(200.dp),
             painter = painterResource(id = R.drawable.loader),
             contentDescription = "Loading"
         )
@@ -135,15 +142,20 @@ fun LoadingScreen(modifier: Modifier = Modifier) {
 @Composable
 fun ErrorScreen(modifier: Modifier = Modifier) {
     Column(
-        modifier = modifier,
+        modifier = modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Image(
+            modifier = Modifier.size(120.dp),
             painter = painterResource(id = R.drawable.error_load),
             contentDescription = "Error Loading"
         )
-        Text(text = stringResource(R.string.problem_with_connection))
+        Text(
+            text = stringResource(R.string.problem_with_connection),
+            style = MaterialTheme.typography.bodyLarge,
+            modifier = Modifier.padding(16.dp)
+        )
     }
 }
 
@@ -153,6 +165,5 @@ fun HomeScreenPreview() {
     Surface(
         modifier = Modifier.fillMaxSize()
     ) {
-        // Preview logic
     }
 }
